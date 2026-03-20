@@ -1,4 +1,5 @@
 import requests
+import datetime
 import sqlite3
 import time
 import os
@@ -288,7 +289,7 @@ def run_agent():
         description = job["description"][:800]
         url = job["url"]
 
-        print(f"\n[{i}/{len(jobs)}] Проверяем:", title)
+        print(f"\n[{datetime.datetime.now().strftime('%H:%M:%S')}][{i}/{len(jobs)}] Проверяем:", title)
 
         if job_seen(url):
 
@@ -364,7 +365,7 @@ SQL
         print("Score:", score)
 
 
-        if score < 0.6:
+        if score < 0.5:
 
             print("SKIP: низкий score")
 
